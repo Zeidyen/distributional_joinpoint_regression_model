@@ -1,0 +1,24 @@
+Package: djoinpoint
+Type: Package
+Title: Distributional Joinpoint Regression for Population Health Surveillance
+Version: 0.1.0
+Authors@R: c(
+    person("Abdulzeid Yen", "Anafo", email = "ayanafo@umat.edu.gh", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-9399-8839")),
+    person("Benjamin", "Odoi", role = "aut"))
+Description: Joinpoint regression for the shape of a distribution over time. Each period's
+    distribution (from survey microdata, census records or a table of summaries) is summarised by
+    its median and two percentile ratios with design-based standard errors; each feature gets its
+    own joinpoint model with the outputs of the Joinpoint software (annual percent changes,
+    average annual percent changes, joinpoint years, all with intervals); and a permutation test
+    asks whether two features share a turning point. Inference can allow for serially correlated
+    year effects by Prais-Winsten whitening at an upper bound for the autocorrelation.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.1.0)
+Imports: survey, stats, graphics, grDevices, utils
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown, jsonlite
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.0.0
