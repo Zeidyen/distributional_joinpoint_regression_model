@@ -16,9 +16,16 @@ by three features and gives each feature its own joinpoint model:
 For each feature you get the usual Joinpoint outputs: the joinpoint years, the annual percent
 change (APC) in each segment, and average annual percent changes (AAPCs), all with 95% intervals.
 
-> **Status:** development version 0.1.0. Fitting from a table of yearly features, and plotting
-> the fits, work and are validated. Computing the features from survey microdata
-> (`dj_features()`), the common-joinpoint test and group comparisons are being added.
+> **Status:** development version 0.1.0. All the methods of the paper are implemented and
+> validated against the paper's own code. Vignettes are still to come.
+
+| Function | What it does |
+|---|---|
+| `dj_features()` | features from survey microdata (a `survey` design) or census records, with design-based standard errors and optional age standardisation (`dj_standard()`) |
+| `dj_features_table()` | features from a table of yearly summaries you already have |
+| `dj_fit()` | a joinpoint model for each feature; `summary()`, `plot()` and `dj_table()` report it |
+| `dj_common_test()` | did two features (or two groups) change trend in the same year? |
+| `dj_compare_groups()` | trend of the gap between two groups, parallelism and common-joinpoint tests |
 
 ## Installation
 
@@ -84,9 +91,69 @@ is not mistaken for a change in trend. To save the results, `dj_table(fit)` retu
 with estimates, parametric and bootstrap intervals, p-values and joinpoints, ready for
 `write.csv()`.
 
-## Your own data
+## From survey microdata
 
-Build a table with one row per year and feature, then pass it to `dj_features_table()`:
+`dj_features()` takes a design from the `survey` package, so strata, clusters and weights are
+handled as in any other survey analysis. The package includes a synthetic survey, `survey_sim`, to
+try it on:
+
+```r
+library(survey)
+des <- svydesign(ids = ~psu, strata = ~stratum, weights = ~weight, data = survey_sim, nest = TRUE)
+ft  <- dj_features(des, ~y, period = ~year,
+                   probs = c(lower = 0.10, median = 0.50, upper = 0.90),
+                   standardise = dj_standard(~agegrp, reference = 2005))
+sim_fit <- dj_fit(ft, seed = 1)
+```
+
+`probs` sets the percentiles behind the two tail features; outer percentiles (0.05 and 0.95, or
+0.01 and 0.99) describe the tails better when samples are large enough. `standardise` reweights
+every year to the age structure of 2005, so that population ageing is not mistaken for a change in
+the distribution. Census records, such as birth certificates, can be given as a data frame.
+
+## Did two features change trend in the same year?
+
+```r
+dj_common_test(fit, "median", "upper", seed = 1)
+```
+
+```text
+Common-joinpoint test: median vs upper (rho = 0.45, 9,999 permutations)
+  joinpoints as selected: 1 and 1
+  separate fits:   median: 2005;  upper: 2003
+  restricted fit:  shared period 2005;  median: 2005;  upper: 2005
+  C = 0.0257, p = 0.481
+```
+
+(here `fit` is the BRFSS fit from the first example). Each feature keeps the number of joinpoints
+selected for it. The test asks whether at least one of their joinpoints fell in the same year; it
+is informative only when it rejects. Here the median's 2005 and the upper tail's 2003 cannot be
+told apart.
+
+## Comparing groups
+
+```r
+men   <- dj_fit(dj_features_table(subset(brfss_bmi_sex, group == "men")), steps = 2011, seed = 1)
+women <- dj_fit(dj_features_table(subset(brfss_bmi_sex, group == "women")), steps = 2011, seed = 1)
+dj_compare_groups(men, women, labels = c("men", "women"), seed = 1)
+```
+
+```text
+ feature gap trend 95% CI           parallel p men  women            common p
+ median  -0.169    (-0.202, -0.136) 0.0005     2007 2005, 2016, 2021 0.14
+ upper   +0.289    (+0.179, +0.397) 0.0215     2005 2006             1.00
+ lower   -0.006    (-0.032, +0.022) 0.4865     2011 2013, 2016, 2021 0.34
+```
+
+The gap trend is the difference between the groups' growth rates. Women's median BMI rose 0.17%
+a year faster than men's, while men's upper tail pulled away 0.29% a year faster than women's.
+Shocks common to a survey year cancel in these differences, which is why group comparisons are
+much more precise than the trend of either group alone.
+
+## Your own yearly table
+
+If you already have yearly estimates, build a table with one row per year and feature, then pass
+it to `dj_features_table()`:
 
 ```r
 ft <- dj_features_table(my_table, period = "year", feature = "feature",
@@ -120,7 +187,10 @@ do not have to be named `median`, `upper` and `lower`.
 - Intervals for APCs, AAPCs and joinpoint years come from a residual bootstrap that re-estimates
   the joinpoints in each replicate, as in the Joinpoint software (Kim et al. 2022), alongside
   parametric t intervals.
-- By default the intervals allow for serially correlated year effects. The model is whitened by
+- The common-joinpoint test refits both series with a shared joinpoint and compares the fit with
+  the best separate fits. Its p-value comes from permuting the residuals of the shared fit, with
+  the same permutation for both series so that their correlation within a year is kept.
+- By default the intervals and tests allow for serially correlated year effects. The model is whitened by
   a Prais–Winsten transform at `rho = 0.45`, an upper bound for the autocorrelation. Year effects
   in large surveys are often correlated from one year to the next, and the autocorrelation cannot
   be estimated reliably from 30 points. In simulation, fixing it at an upper bound kept tests and
@@ -133,15 +203,25 @@ do not have to be named `median`, `upper` and `lower`.
 | `brfss_bmi`      | US adult BMI features, BRFSS 1995–2024, age-standardised |
 | `brfss_bmi_sex`  | the same for men and women separately |
 | `birthweight_us` | US singleton birth-weight features, natality files 1985–2025 |
+| `survey_sim`     | synthetic survey microdata (20 years, stratified and clustered) for trying `dj_features()` |
 
-The data are derived from public CDC and NCHS files; see `?brfss_bmi` and `?birthweight_us`.
+The first three are yearly summaries derived from public CDC and NCHS files, with no individual
+records; see `?brfss_bmi` and `?birthweight_us`. `survey_sim` is artificial.
 
 ## Validation
 
-The fitting engine reproduces, to within 1e-8, the independent Python implementation used for the
-paper: residual sums of squares for every joinpoint set, the selected joinpoints, dispersion
-factors and APC/AAPC estimates with parametric intervals, with and without the autocorrelation
-correction. The checks are in `tests/`.
+The package reproduces the independent Python implementation used for the paper, with and without
+the autocorrelation correction, to a relative difference below 1e-8:
+
+- the minimum residual sums of squares and best joinpoints for 0 to 3 joinpoints, the dispersion
+  factors, and the APC/AAPC estimates with their parametric intervals;
+- the common-joinpoint statistic and the separate and shared fits for all 19 tests in the paper's
+  applications;
+- the gap trends between groups and their intervals.
+
+The permutation p-values agree within Monte Carlo error. `dj_features()` gives the weighted
+percentiles exactly, and its design-based variances equal those of `survey::svytotal()`. The checks
+are in `tests/` and `inst/validation/`.
 
 ## Citation
 
@@ -155,6 +235,10 @@ applications to cancer rates. *Statistics in Medicine* 19:335–351.
 
 Kim HJ, Chen HS, Byrne J, Wheeler B, Feuer EJ (2022). Twenty years since Joinpoint 1.0: two
 major enhancements, their justification, and impact. *Statistics in Medicine* 41:3102–3130.
+
+Kim D, Oka T, Estrada F, Perron P (2020). Inference related to common breaks in a multivariate
+system with joined segmented trends with applications to global and hemispheric temperatures.
+*Journal of Econometrics* 214:130–152.
 
 Clegg LX, Hankey BF, Tiwari R, Feuer EJ, Edwards BK (2009). Estimating average annual per cent
 change in trend analysis. *Statistics in Medicine* 28:3670–3682.

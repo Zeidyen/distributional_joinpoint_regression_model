@@ -1,3 +1,4 @@
 ^data-raw$
 ^DESIGN\.md$
 ^inst/validation/export_reference\.py$
+^inst/validation/export_common\.py$

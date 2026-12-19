@@ -49,3 +49,30 @@
 #' @source National Center for Health Statistics, natality public-use files,
 #'   \url{https://www.cdc.gov/nchs/data_access/vitalstatsonline.htm}.
 "birthweight_us"
+
+#' Synthetic survey microdata
+#'
+#' A simulated repeated cross-sectional survey for trying [dj_features()]: 20 yearly samples
+#' (2005-2024), each with 6 strata of 10 clusters (primary sampling units) of 40 respondents.
+#' The outcome `y` is a positive, right-skewed measurement resembling body mass index. By
+#' construction, its median grows by 0.8% a year until 2014 and is flat after, its upper
+#' tail widens from 2012, and its lower tail is constant. The population ages over the period and
+#' older people are oversampled, so the weights and age standardisation both matter. Strata are
+#' numbered separately in each year, as each year is an independent sample. The data are
+#' artificial; `data-raw/make_survey_sim.R` in the source package generates them.
+#'
+#' @format A data frame with 48,000 rows and 7 columns:
+#' \describe{
+#'   \item{year}{Survey year.}
+#'   \item{stratum}{Stratum, unique to its year.}
+#'   \item{psu}{Primary sampling unit, numbered within stratum.}
+#'   \item{weight}{Survey weight.}
+#'   \item{sex}{`men` or `women`.}
+#'   \item{agegrp}{Age group: `18-44`, `45-64` or `65+`.}
+#'   \item{y}{Outcome.}
+#' }
+#' @examples
+#' library(survey)
+#' des <- svydesign(ids = ~psu, strata = ~stratum, weights = ~weight, data = survey_sim, nest = TRUE)
+#' des
+"survey_sim"

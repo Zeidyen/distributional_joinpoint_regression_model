@@ -1,0 +1,58 @@
+     test                        case  rho    p_R p_python       z
+   common                    StdMedUp 0.45 0.4941   0.4806  1.9097
+   common                    StdMedUp    0 0.4127   0.4136 -0.1292
+   common                  CrudeMedUp 0.45 0.0991   0.1012 -0.4946
+   common                  CrudeMedUp    0 0.0257   0.0226  1.4278
+   common                 InterpMedUp 0.45 0.0292   0.0276  0.6811
+   common                 InterpMedUp    0 0.0012   0.0007  1.1476
+   common                     GbMedUp 0.45 0.2594   0.2635 -0.6597
+   common                     GbMedUp    0 0.0178   0.0180 -0.1067
+   common                    MenWomen 0.45 0.1432   0.1430  0.0404
+   common                    MenWomen    0 0.0179   0.0192 -0.6812
+   common                    YoungMid 0.45 0.0233   0.0215  0.8601
+   common                    YoungMid    0 0.0188   0.0174  0.7425
+   common                      MidOld 0.45 1.0000   1.0000  0.0000
+   common                      MidOld    0 1.0000   1.0000  0.0000
+   common                    YoungOld 0.45 0.7977   0.8097 -2.1362
+   common                    YoungOld    0 1.0000   1.0000  0.0000
+   common                  WomenMedUp 0.45 0.7137   0.7174 -0.5799
+   common                  WomenMedUp    0 0.5826   0.5806  0.2867
+   common                   MidMedLow 0.45 0.0840   0.0975 -3.3230
+   common                   MidMedLow    0 0.0002   0.0005 -1.1340
+   common                    BwMedLow 0.45 1.0000   1.0000  0.0000
+   common                    BwMedLow    0 0.2421   0.2464 -0.7077
+   common                     BwMedUp 0.45 0.2015   0.2015  0.0000
+   common                     BwMedUp    0 1.0000   1.0000  0.0000
+   common                     BwLowUp 0.45 0.0807   0.0799  0.2081
+   common                     BwLowUp    0 0.0118   0.0143 -1.5576
+   common                 BwStdMedLow 0.45 0.1208   0.1213 -0.1084
+   common                 BwStdMedLow    0 0.0024   0.0026 -0.2832
+   common                  BwStdMedUp 0.45 0.0904   0.0920 -0.3930
+   common                  BwStdMedUp    0 0.0295   0.0287  0.3365
+   common                  BwStdLowUp 0.45 0.0436   0.0442 -0.2071
+   common                  BwStdLowUp    0 0.0004   0.0003  0.3780
+   common                 BwAllMedLow 0.45 0.0894   0.0893  0.0248
+   common                 BwAllMedLow    0 0.1017   0.1028 -0.2567
+   common                  BwAllMedUp 0.45 0.2200   0.2215 -0.2557
+   common                  BwAllMedUp    0 0.0948   0.0935  0.3148
+   common                  BwAllLowUp 0.45 0.5351   0.5350  0.0142
+   common                  BwAllLowUp    0 0.1555   0.1535  0.3913
+ parallel         men vs women median 0.45 0.0001   0.0005 -0.9427
+ parallel   men vs women p99 / median 0.45 0.0120   0.0150 -1.0611
+ parallel   men vs women median / p10 0.45 0.5032   0.4960  0.5878
+ parallel       18-44 vs 45-64 median 0.45 0.0014   0.0025 -1.0177
+ parallel 18-44 vs 45-64 p99 / median 0.45 0.1616   0.1485  1.4772
+ parallel 18-44 vs 45-64 median / p10 0.45 0.0087   0.0080  0.3140
+ parallel         45-64 vs 65+ median 0.45 0.0001   0.0005 -0.9427
+ parallel   45-64 vs 65+ p99 / median 0.45 0.9471   0.9325  2.5053
+ parallel   45-64 vs 65+ median / p10 0.45 0.1702   0.1730 -0.3031
+ parallel         18-44 vs 65+ median 0.45 0.0001   0.0005 -0.9427
+ parallel   18-44 vs 65+ p99 / median 0.45 0.3760   0.3680  0.6756
+ parallel   18-44 vs 65+ median / p10 0.45 0.0081   0.0115 -1.4088
+
+50 p-values; largest |z| = 3.32; |z| > 2 in 3, > 3 in 1
+
+Note (19 Dec 2026). The one |z| > 3, MidMedLow at rho = 0.45, is a Monte Carlo outlier in the
+Python reference, not a difference between implementations. The paper's seed reproduces its
+p = 0.0975. Five further Python runs of 9,999 permutations average 0.0886 (0.0865-0.0928), and five
+R runs average 0.0875 (0.0838-0.0911). The p-value is not used in the paper's text.

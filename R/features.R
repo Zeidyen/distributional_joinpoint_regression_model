@@ -15,6 +15,8 @@
 #' period's domain, so strata, clusters, finite-population corrections and the treatment of
 #' single-PSU strata follow the design object and `options("survey.lonely.psu")`. For a data
 #' frame (a census, or a simple random sample) every record is treated as its own sampling unit.
+#' Each period is a separate sample, so if stratum or cluster codes recur across periods they
+#' should be made unique to their period (as in [survey_sim]).
 #'
 #' @param data A survey design from [survey::svydesign()] (linearisation designs), or a data frame
 #'   for census or simple-random-sample data.
@@ -165,7 +167,10 @@ dj_features <- function(data, formula, period, probs = c(lower = 0.10, median = 
 #'   named numeric vector of shares whose names match the cells (levels joined by ":").
 #' @return A specification to pass as `standardise` to [dj_features()].
 #' @examples
-#' dj_standard(~agegrp + sex, reference = 2000)
+#' library(survey)
+#' des <- svydesign(ids = ~psu, strata = ~stratum, weights = ~weight, data = survey_sim, nest = TRUE)
+#' ft <- dj_features(des, ~y, ~year, standardise = dj_standard(~agegrp, reference = 2005))
+#' ft
 #' @export
 dj_standard <- function(cells, reference) {
   structure(list(cells = cells, reference = reference), class = "dj_standard")

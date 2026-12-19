@@ -96,6 +96,10 @@ dj_compare_groups(ft_men, ft_women, "median")                  # gap trend, para
 5. Documentation, vignettes, `R CMD check` clean, README.
 6. Later, on the user's decision: GitHub, then CRAN.
 
+Progress (19 Dec 2026): milestones 1-4 are done and validated. For milestone 5, the README,
+survey_sim and the tests are done (R CMD check is clean); the vignettes remain. The package is
+on GitHub (public).
+
 ## Out of scope for version 1
 
 The GB2 variant, de-heaping (documented as a preprocessing step), monthly series and
