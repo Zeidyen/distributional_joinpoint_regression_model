@@ -16,9 +16,9 @@ by three features and gives each feature its own joinpoint model:
 For each feature you get the usual Joinpoint outputs: the joinpoint years, the annual percent
 change (APC) in each segment, and average annual percent changes (AAPCs), all with 95% intervals.
 
-> **Status:** development version 0.1.0. Fitting from a table of yearly features works and is
-> validated. Computing the features from survey microdata (`dj_features()`), the
-> common-joinpoint test, group comparisons and plots are being added.
+> **Status:** development version 0.1.0. Fitting from a table of yearly features, and plotting
+> the fits, work and are validated. Computing the features from survey microdata
+> (`dj_features()`), the common-joinpoint test and group comparisons are being added.
 
 ## Installation
 
@@ -69,6 +69,15 @@ upper  [joinpoints: 2003 (1999-2012); dispersion 0.92]
 Estimates are percent per year. Median BMI growth slowed in 2005, from 0.46% to 0.25% a year.
 The upper tail (99th percentile relative to the median) pulled away fastest before 2003 and more
 slowly after. The lower tail widened at a steady 0.17% a year with no joinpoint.
+
+```r
+plot(fit, xlab = "Survey year")
+```
+
+![Joinpoint fits for the median and both tails of adult BMI, BRFSS 1995-2024](man/figures/README-brfss.png)
+
+Each panel shows the yearly estimates with 95% sampling intervals, the fitted joinpoint model, a
+95% band for the fitted trend, and the joinpoint years. The dashed line marks the 2011 step.
 
 `steps = 2011` adds a fixed step for the 2011 change in BRFSS weighting and sampling, so that it
 is not mistaken for a change in trend. To save the results, `dj_table(fit)` returns one data frame

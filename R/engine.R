@@ -220,5 +220,5 @@
                                lower = apply(bk, 2, stats::quantile, probs = q[1], names = FALSE),
                                upper = apply(bk, 2, stats::quantile, probs = q[2], names = FALSE)) else
     data.frame(joinpoint = numeric(0), lower = numeric(0), upper = numeric(0))
-  list(rows = rows, knots = kci, phi = phi, df = df, beta = beta)
+  list(rows = rows, knots = kci, phi = phi, df = df, beta = beta, vcov = V)
 }

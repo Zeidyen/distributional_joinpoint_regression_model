@@ -58,8 +58,8 @@ dj_fit <- function(x, features = NULL, kmax = 3, gap = 3, steps = NULL, rho = 0.
     X <- .dj_design(d$period, sel$knots, eng$steps)
     fits[[f]] <- list(feature = f, period = d$period, estimate = d$estimate, se = d$se,
                       knots = sel$knots, phi = sel$phi, steps = eng$steps, rho = rho,
-                      apc = inf$rows, knot_ci = inf$knots, beta = inf$beta, df = inf$df,
-                      fitted = as.vector(X %*% inf$beta))
+                      apc = inf$rows, knot_ci = inf$knots, beta = inf$beta, vcov = inf$vcov,
+                      df = inf$df, fitted = as.vector(X %*% inf$beta))
   }
   structure(list(fits = fits, features = x,
                  settings = list(kmax = kmax, gap = gap, steps = steps, rho = rho, ranges = ranges,
