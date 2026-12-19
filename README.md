@@ -47,23 +47,23 @@ Distributional joinpoint regression (intervals allow for AR(1) year effects with
 
 lower  [joinpoints: none; dispersion 1.61]
  period         estimate 95% CI
- 1995-2024      +0.172   (+0.155, +0.189)
- AAPC 1995-2024 +0.172   (+0.155, +0.189)
- AAPC 2015-2024 +0.172   (+0.155, +0.189)
+ 1995-2024      +0.172   (+0.156, +0.189)
+ AAPC 1995-2024 +0.172   (+0.156, +0.189)
+ AAPC 2015-2024 +0.172   (+0.156, +0.189)
 
 median  [joinpoints: 2005 (2003-2007); dispersion 3.19]
  period         estimate 95% CI
- 1995-2005      +0.464   (+0.421, +0.526)
- 2005-2024      +0.249   (+0.224, +0.272)
- AAPC 1995-2024 +0.323   (+0.307, +0.340)
- AAPC 2015-2024 +0.249   (+0.224, +0.272)
+ 1995-2005      +0.464   (+0.420, +0.517)
+ 2005-2024      +0.249   (+0.221, +0.274)
+ AAPC 1995-2024 +0.323   (+0.306, +0.339)
+ AAPC 2015-2024 +0.249   (+0.221, +0.274)
 
 upper  [joinpoints: 2003 (1999-2012); dispersion 0.92]
  period         estimate 95% CI
- 1995-2003      +0.704   (+0.484, +1.105)
- 2003-2024      +0.269   (+0.173, +0.343)
- AAPC 1995-2024 +0.389   (+0.334, +0.447)
- AAPC 2015-2024 +0.269   (+0.175, +0.343)
+ 1995-2003      +0.704   (+0.489, +1.188)
+ 2003-2024      +0.269   (+0.168, +0.347)
+ AAPC 1995-2024 +0.389   (+0.330, +0.451)
+ AAPC 2015-2024 +0.269   (+0.168, +0.347)
 ```
 
 Estimates are percent per year. Median BMI growth slowed in 2005, from 0.46% to 0.25% a year.
@@ -107,7 +107,7 @@ do not have to be named `median`, `upper` and `lower`.
 | `steps`  | none  | years of known breaks in the series (e.g. a change in survey method), fitted as fixed steps |
 | `rho`    | 0.45  | upper bound for year-to-year autocorrelation used in intervals; `rho = 0` assumes independent years, as Joinpoint does by default |
 | `ranges` | whole series and last 10 years | periods for AAPCs, as a list of `c(start, end)` |
-| `nperm`  | 499   | permutations per test when choosing the number of joinpoints |
+| `nperm`  | 4999  | permutations per test when choosing the number of joinpoints |
 | `nboot`  | 999   | bootstrap replicates for intervals |
 | `seed`   | none  | random seed, for reproducible results |
 

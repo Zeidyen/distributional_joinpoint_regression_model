@@ -12,7 +12,7 @@ dj_fit(
   steps = NULL,
   rho = 0.45,
   ranges = NULL,
-  nperm = 499,
+  nperm = 4999,
   nboot = 999,
   alpha = 0.05,
   seed = NULL
@@ -37,7 +37,10 @@ give the same fitted values), so that period is not a candidate.}
 \item{ranges}{List of `c(start, end)` intervals for AAPCs. Default: the whole series and its
 last ten periods.}
 
-\item{nperm}{Permutations per selection test.}
+\item{nperm}{Permutations per selection test. The default, 4,999, keeps the Monte Carlo error of
+a p-value near the significance level small (about 0.002); the paper used 499. A selection
+test whose p-value lies very close to its level can still be decided differently with another
+`seed`, so check the seed-sensitivity of any decision that matters.}
 
 \item{nboot}{Bootstrap replicates for intervals.}
 

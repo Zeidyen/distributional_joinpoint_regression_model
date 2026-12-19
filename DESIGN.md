@@ -55,7 +55,7 @@ dj_compare_groups(ft_men, ft_women, "median")                  # gap trend, para
 
 - `probs = c(0.10, 0.50, 0.90)`. Outer percentiles (0.05/0.95, 0.01/0.99) are recommended when samples allow.
 - `kmax = 3`, `gap = 3`, `rho = 0.45`, `alpha = 0.05`.
-- Permutations: 499 for selection, 1,999 for the common test. Bootstrap: 999.
+- Permutations: 4,999 for selection (raised from 499 on 19 Dec 2026, so that selection depends less on the seed), 1,999 for the common test. Bootstrap: 999.
 - A `seed` argument on every stochastic function, for reproducible results.
 
 ## Implementation

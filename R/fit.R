@@ -24,7 +24,10 @@
 #' @param rho Autocorrelation used for inference (Prais-Winsten); 0 assumes independence.
 #' @param ranges List of `c(start, end)` intervals for AAPCs. Default: the whole series and its
 #'   last ten periods.
-#' @param nperm Permutations per selection test.
+#' @param nperm Permutations per selection test. The default, 4,999, keeps the Monte Carlo error of
+#'   a p-value near the significance level small (about 0.002); the paper used 499. A selection
+#'   test whose p-value lies very close to its level can still be decided differently with another
+#'   `seed`, so check the seed-sensitivity of any decision that matters.
 #' @param nboot Bootstrap replicates for intervals.
 #' @param alpha Significance level for selection and 1 - coverage of intervals.
 #' @param seed Optional random seed, for reproducible permutations and bootstrap draws.
@@ -40,7 +43,7 @@
 #' summary(fit)
 #' @export
 dj_fit <- function(x, features = NULL, kmax = 3, gap = 3, steps = NULL, rho = 0.45,
-                   ranges = NULL, nperm = 499, nboot = 999, alpha = 0.05, seed = NULL) {
+                   ranges = NULL, nperm = 4999, nboot = 999, alpha = 0.05, seed = NULL) {
   stopifnot(inherits(x, "dj_features"), rho >= 0, rho < 1)
   if (!is.null(seed)) set.seed(seed)
   feats <- if (is.null(features)) unique(x$feature) else features
